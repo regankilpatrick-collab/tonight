@@ -1,8 +1,8 @@
-/* Tonight service worker, build 2026.11.29-2042-1f88b8. Written by publish/build.js — do not edit by hand.
+/* Tonight service worker, build 2026.11.29-2051-1f88b8. Written by publish/build.js — do not edit by hand.
    The same file serves live (…/tonight/) and preview (…/tonight/preview/). Each
    works out which it is from its own scope and keeps its own cache, so the two
    never share or clear each other's offline copy. */
-const VERSION = "2026.11.29-2042-1f88b8";
+const VERSION = "2026.11.29-2051-1f88b8";
 const FILES = ["index.html","manifest.webmanifest","schibsted-grotesk.woff2","icon-180.png","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png"];
 const SCOPE = self.registration.scope;
 const PATH = new URL(SCOPE).pathname;
