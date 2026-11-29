@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="tonight-build" content="2026.11.29-2051-1f88b8">
+<meta name="tonight-build" content="2026.11.29-2107-57bde6">
 <title>Tonight</title>
 <meta name="description" content="Five weeknight dinners on one shared shopping list. Your week stays on your phone.">
 <meta name="theme-color" content="#0B0A09">
@@ -1894,11 +1894,10 @@ function renderShop(){
         </div>
       </section>`).join("")}
 
-    <button class="pantry-head" data-pantry aria-expanded="${S.pantryOpen?'true':'false'}">
-      <span class="l">Store cupboard</span>
-      <span class="c">${toBuy} to buy${CHEV}</span>
-    </button>
-    ${S.pantryOpen ? `
+    <div class="pantry-head">
+      <h3 class="l">Cupboard staples</h3>
+      <span class="c">${toBuy} to buy</span>
+    </div>
       <p class="pantry-note">Buy these once and they cover every dish here for months. Tap one to mark it as already in the cupboard and it drops off future lists.</p>
       <div class="items">
         ${pantry.map(i=>{
@@ -1909,7 +1908,7 @@ function renderShop(){
             <span><span class="i-n">${esc(c.pack||i.n)}</span><span class="i-p">${owned?"Already in the cupboard":"Need to buy"}</span></span>
           </button>`;
         }).join("")}
-      </div>` : ``}`;
+      </div>`;
 }
 
 function listText(){
@@ -1924,7 +1923,7 @@ function listText(){
     out += "\n";
   });
   if(pantry.length){
-    out += "STORE CUPBOARD (one-off)\n";
+    out += "CUPBOARD STAPLES (one-off)\n";
     pantry.forEach(i=>{ out += "  " + ((CAT[i.k]||{}).pack || i.n) + "\n"; });
   }
   return out;
@@ -2063,7 +2062,6 @@ document.addEventListener("click", (e)=>{
 
   if(e.target.closest("[data-ovtoggle]")){ S.ovOpen = !S.ovOpen; persist(); render(); return; }
   if(e.target.closest("[data-bench]")){ S.benchOpen = !S.benchOpen; persist(); render(); return; }
-  if(e.target.closest("[data-pantry]")){ S.pantryOpen = !S.pantryOpen; persist(); render(); return; }
 
   const sw = e.target.closest("[data-swap-out]");
   if(sw){
